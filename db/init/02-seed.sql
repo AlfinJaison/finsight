@@ -59,7 +59,7 @@ BEGIN
     VALUES (acc.id, 'credit', amt, bal, 'opening', 'Opening balance', NULL,
             date_trunc('day', now()) - interval '91 days' + interval '9 hours');
 
-    FOR days_ago IN REVERSE 90..0 LOOP
+    FOR days_ago IN REVERSE 90..1 LOOP
       ts := date_trunc('day', now()) - make_interval(days => days_ago);
 
       IF acc.type = 'current' THEN
