@@ -63,8 +63,8 @@ BEGIN
       ts := date_trunc('day', now()) - make_interval(days => days_ago);
 
       IF acc.type = 'current' THEN
-        -- Salary on the 1st-ish of each 30-day cycle
-        IF days_ago % 30 = 0 THEN
+        -- Salary once per 30-day cycle
+        IF days_ago % 30 = 25 THEN
           amt := 2850000;
           bal := bal + amt;
           INSERT INTO transactions (account_id, direction, amount_minor, balance_after_minor,
@@ -73,8 +73,8 @@ BEGIN
                   'Emirates Tech LLC', ts + interval '8 hours');
         END IF;
 
-        -- Rent on the same cycle
-        IF days_ago % 30 = 29 THEN
+        -- Rent the day after salary
+        IF days_ago % 30 = 24 THEN
           amt := 850000;
           IF bal >= amt THEN
             bal := bal - amt;
