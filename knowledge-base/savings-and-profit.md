@@ -1,7 +1,5 @@
 # Savings Accounts and Profit
 
-> FinSight Bank is a fictional bank used for demonstration. These policies are sample content.
-
 ## Profit rate
 
 The FinSight Savings account pays an expected profit rate of 4.2% per year. Profit is calculated on the daily balance and credited monthly on the 15th. The rate is variable and may change with market conditions; customers are notified 30 days before any change.

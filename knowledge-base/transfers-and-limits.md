@@ -1,7 +1,5 @@
 # Transfers and Limits
 
-> FinSight Bank is a fictional bank used for demonstration. These policies are sample content.
-
 ## Daily transfer limit
 
 The default daily limit for outgoing transfers is AED 50,000 per customer across all accounts. The limit resets at midnight UAE time (GST, UTC+4). Customers can request a temporary increase up to AED 250,000 by calling 800-FINSIGHT; increases require additional identity verification and are valid for 7 days.

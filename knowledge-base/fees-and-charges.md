@@ -1,7 +1,5 @@
 # Fees and Charges
 
-> FinSight Bank is a fictional bank used for demonstration. These policies are sample content.
-
 ## Account maintenance fees
 
 Current accounts have no monthly maintenance fee when the average monthly balance is AED 3,000 or more. If the average monthly balance falls below AED 3,000, a fall-below fee of AED 25 is charged on the first business day of the following month.

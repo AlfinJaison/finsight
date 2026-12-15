@@ -1,7 +1,5 @@
 # Account Security and KYC
 
-> FinSight Bank is a fictional bank used for demonstration. These policies are sample content.
-
 ## Know Your Customer (KYC)
 
 UAE regulations require the bank to keep customer identification up to date. Customers must provide a valid Emirates ID and passport. When the Emirates ID expires, upload the renewed ID in the app under Profile > Documents within 30 days. If documents are not updated, outgoing transfers are restricted until the update is complete.

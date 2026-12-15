@@ -1,7 +1,5 @@
 # Cards, Disputes and Fraud
 
-> FinSight Bank is a fictional bank used for demonstration. These policies are sample content.
-
 ## Lost or stolen card
 
 If your card is lost or stolen, freeze it immediately in the FinSight app under Cards > Freeze card, or call the 24/7 helpline at 800-FINSIGHT. Freezing is instant and can be reversed. Once reported, you are not liable for unauthorized transactions made after the report.
