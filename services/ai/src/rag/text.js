@@ -32,12 +32,24 @@ export function tokenize(text) {
 }
 
 /**
- * Split prose into sentences, keeping punctuation.
+ * Split prose into sentences, keeping punctuation. A boundary is end
+ * punctuation followed by whitespace and an upper-case letter, digit or quote,
+ * so decimals ("4.2%") and amounts ("AED 2.50") are never split.
  * @param {string} text
  * @returns {string[]}
  */
 export function splitSentences(text) {
-  return (text.replace(/\s+/g, ' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) ?? [])
+  return text
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'(\[])/)
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+/**
+ * Adjacent token pairs, e.g. ["international_atm", "atm_withdrawal"].
+ * @param {string[]} tokens
+ */
+export function bigrams(tokens) {
+  return tokens.slice(1).map((t, i) => `${tokens[i]}_${t}`);
 }
