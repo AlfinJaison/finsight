@@ -181,7 +181,6 @@ This is a demo, so some shortcuts are deliberate. Before real use:
 - Replace the default `JWT_SECRET`, move to asymmetric JWTs (RS256) or an identity provider, and store sessions in httpOnly cookies instead of `sessionStorage`
 - Give each service its own database user, limited to its own tables
 - Add an HNSW index on `kb_chunks.embedding` per model dimension when the knowledge base grows
-- Commit `package-lock.json` files (generate them with `npm install`) so builds use `npm ci`
 - TLS termination, secrets manager, centralized logs and metrics
 
 ---

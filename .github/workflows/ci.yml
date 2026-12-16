@@ -25,8 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Use `npm ci` once package-lock.json files are committed.
-      - run: npm install --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: ${{ matrix.package }}/package-lock.json
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - if: matrix.package == 'web'
         run: npm run build
