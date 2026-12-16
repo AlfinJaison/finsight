@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import AdminRoute from './components/AdminRoute.jsx';
 import { Spinner } from './components/Feedback.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 
@@ -24,7 +25,9 @@ export default function App() {
             <Route path="accounts/:accountId" element={<AccountPage />} />
             <Route path="transfers" element={<TransferPage />} />
             <Route path="assistant" element={<AssistantPage />} />
-            <Route path="knowledge-base" element={<KnowledgeBasePage />} />
+            <Route element={<AdminRoute />}>
+              <Route path="knowledge-base" element={<KnowledgeBasePage />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Route>

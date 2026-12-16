@@ -11,12 +11,13 @@ const createDocumentBody = z.object({
 const idParams = z.object({ id: z.string().uuid() });
 
 /**
- * Everyone can list documents; only admins can change the knowledge base.
+ * Knowledge-base management is admin-only. Customers never need the document list:
+ * the assistant searches the knowledge base internally and cites its sources in answers.
  */
 export function knowledgeRoutes({ knowledgeService, requireAdmin }) {
   const router = Router();
 
-  router.get('/', async (_req, res) => {
+  router.get('/', requireAdmin, async (_req, res) => {
     res.json({ items: await knowledgeService.listDocuments() });
   });
 

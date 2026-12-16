@@ -92,7 +92,7 @@ Limited to 20 requests per minute per user. `GET /ai/history?limit=20` returns y
 | Method | Path | Role | Notes |
 |---|---|---|---|
 | GET | `/ai/status` | any | provider, models, document/chunk counts |
-| GET | `/ai/documents` | any | documents with chunk counts for the active model |
+| GET | `/ai/documents` | admin | documents with chunk counts for the active model |
 | POST | `/ai/documents` | admin | `{ title, content, source? }`. `201` when created, `200` if the identical content already exists |
 | DELETE | `/ai/documents/:id` | admin | `204` |
 | POST | `/ai/reindex` | admin | embeds documents missing vectors for the active model |

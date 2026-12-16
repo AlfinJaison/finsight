@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import SpendingChart from './SpendingChart.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
+import AdminRoute from './AdminRoute.jsx';
 import { setupStore } from '../app/store.js';
 
 describe('SpendingChart', () => {
@@ -56,5 +57,32 @@ describe('ProtectedRoute', () => {
   it('renders the page for authenticated users', () => {
     renderAt({ token: 'token', user: { id: 'u1' } });
     expect(screen.getByText('Secret page')).toBeInTheDocument();
+  });
+});
+
+describe('AdminRoute', () => {
+  const renderAt = (user) =>
+    render(
+      <Provider store={setupStore({ auth: { token: 'token', user } })}>
+        <MemoryRouter initialEntries={['/admin']}>
+          <Routes>
+            <Route path="/" element={<p>Dashboard</p>} />
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<p>Admin page</p>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </Provider>,
+    );
+
+  it('sends customers back to the dashboard', () => {
+    renderAt({ id: 'u2', role: 'customer' });
+    expect(screen.getByText('Dashboard')).toBeInTheDocument();
+    expect(screen.queryByText('Admin page')).not.toBeInTheDocument();
+  });
+
+  it('renders the page for admins', () => {
+    renderAt({ id: 'u1', role: 'admin' });
+    expect(screen.getByText('Admin page')).toBeInTheDocument();
   });
 });

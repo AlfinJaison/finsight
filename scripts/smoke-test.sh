@@ -46,4 +46,14 @@ ANSWER=$(curl -fsS -X POST "$BASE_URL/ai/chat" -H "$AUTH" -H 'content-type: appl
 echo "$ANSWER" | grep -q '"usedAccountData":true' && pass "assistant uses account data for personal questions" \
   || fail "assistant did not use account data: $ANSWER"
 
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/ai/documents" -H "$AUTH")" = "200" ] \
+  && pass "admin can list knowledge-base documents" || fail "admin could not list documents"
+
+BOB_TOKEN=$(curl -fsS -X POST "$BASE_URL/api/auth/login" \
+  -H 'content-type: application/json' \
+  -d '{"email":"bob@finsight.dev","password":"Password123!"}' | json_field token)
+[ -n "$BOB_TOKEN" ] && pass "login as bob" || fail "bob login failed"
+[ "$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/ai/documents" -H "authorization: Bearer $BOB_TOKEN")" = "403" ] \
+  && pass "customers cannot list knowledge-base documents (403)" || fail "customer was not blocked from the document list"
+
 echo "All checks passed."

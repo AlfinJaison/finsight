@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { selectIsAdmin } from '../features/auth/authSlice.js';
 import {
   useCreateDocumentMutation,
   useDeleteDocumentMutation,
@@ -74,7 +72,6 @@ function UploadForm() {
 }
 
 export default function KnowledgeBasePage() {
-  const isAdmin = useSelector(selectIsAdmin);
   const documents = useGetDocumentsQuery();
   const [deleteDocument, deleteState] = useDeleteDocumentMutation();
   const { notify } = useToast();
@@ -100,7 +97,7 @@ export default function KnowledgeBasePage() {
         </div>
       </header>
 
-      <section className={isAdmin ? 'grid grid--2' : undefined}>
+      <section className="grid grid--2">
         <div className="card">
           <h2 className="card__title">Indexed documents</h2>
           {documents.isLoading && <Spinner />}
@@ -115,27 +112,22 @@ export default function KnowledgeBasePage() {
                     {doc.source} · {doc.chunks} chunks · {(doc.characters / 1000).toFixed(1)}k chars · {formatDate(doc.createdAt)}
                   </div>
                 </div>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    className="btn btn--ghost btn--sm btn--danger"
-                    disabled={deleteState.isLoading}
-                    onClick={() => handleDelete(doc)}
-                  >
-                    Remove
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm btn--danger"
+                  disabled={deleteState.isLoading}
+                  onClick={() => handleDelete(doc)}
+                >
+                  Remove
+                </button>
               </li>
             ))}
           </ul>
-          {!isAdmin && <p className="muted small">Sign in as an admin (alice@finsight.dev) to add or remove documents.</p>}
         </div>
 
-        {isAdmin && (
-          <div className="card">
-            <UploadForm />
-          </div>
-        )}
+        <div className="card">
+          <UploadForm />
+        </div>
       </section>
     </div>
   );
