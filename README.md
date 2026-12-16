@@ -7,7 +7,11 @@ FinSight is a full-stack banking app with an AI assistant. Customers can view ac
 
 It is built as a portfolio project for a **Node.js / Full-Stack Engineer (Banking, AI)** role and covers React and Redux, Node.js/Express microservices, PostgreSQL and pgvector, RAG/LLM integration, Docker, CI/CD and unit testing.
 
-![stack](https://img.shields.io/badge/stack-PERN-0f766e) ![ai](https://img.shields.io/badge/AI-RAG%20%7C%20pgvector%20%7C%20OpenAI%20%7C%20Ollama-0b1f2a) ![node](https://img.shields.io/badge/node-22-339933)
+[![CI](https://github.com/AlfinJaison/finsight/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfinJaison/finsight/actions/workflows/ci.yml) ![stack](https://img.shields.io/badge/stack-PERN-0f766e) ![ai](https://img.shields.io/badge/AI-RAG%20%7C%20pgvector%20%7C%20OpenAI%20%7C%20Ollama-0b1f2a) ![node](https://img.shields.io/badge/node-22-339933)
+
+![FinSight demo: sign in, dashboard, a transfer, AI assistant answers with citations and account data, admin knowledge base](docs/media/finsight-demo.gif)
+
+*Demo, sped up 1.4×. [Watch the full-speed video](docs/media/finsight-demo.mp4).*
 
 ---
 
